@@ -29,12 +29,16 @@ asyncio = "^3.4.3"
 tenacity = "^8.2.0"
 jinja2 = "^3.1.0"
 click = "^8.1.0"
+# Explicit floor for the transitive dependency from openai (anyio). Dependabot:
+# GHSA-82r6-8w77-94w6 (critical, TLSStream IDNA spoofing) & GHSA-5p39-cfhj-2xmp
+# — first patched version 4.14.2.
+anyio = "^4.14.2"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^7.4.0"
-pytest-asyncio = "^0.21.0"
-pytest-cov = "^4.1.0"
-black = "^23.0.0"
+pytest = "^9.0.3"
+pytest-asyncio = "^1.5.0"
+pytest-cov = "^7.1.0"
+black = "^26.10.1"
 ruff = "^0.1.0"
 mypy = "^1.5.0"
 
